@@ -3,7 +3,7 @@
 // @namespace       Violentmonkey Scripts
 // @description     Cписки постов для выгрузки в файл
 // @author          jeka
-// @version         0.1.2
+// @version         0.1.3
 // @match           https://ok.ru/*
 // @updateURL       https://raw.githubusercontent.com/jekaPal4/v-scripts/main/topics-lists.user.js
 // @downloadURL     https://raw.githubusercontent.com/jekaPal4/v-scripts/main/topics-lists.user.js
@@ -14,7 +14,9 @@
 // @grant           GM_xmlhttpRequest
 // @grant           GM_download
 // @grant           GM_notification
+// @noframes
 // ==/UserScript==
+
 
 (()=>{
     setTimeout(
@@ -246,7 +248,7 @@
 
         switch (tasks[item-1].taskName) {
             case 'clear':
-                var selectedItem = lists.length>1 ? parseInt(prompt(getListsAsText(lists))): Number(confirm(`Очистить список ${lists[0]}?`));
+                var selectedItem = lists.length>1 ? parseInt(prompt(getListsAsText(lists))): Number(confirm(`Очистить список "${lists[0]}"?`));
                 if(!selectedItem || selectedItem>lists.length)return;
                 topicsLists[lists[selectedItem-1]] = {};
                 saveListsDb();
