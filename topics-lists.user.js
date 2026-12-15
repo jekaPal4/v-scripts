@@ -80,7 +80,7 @@
     const targets = {
         vk: {
             setObserver(observer){
-                findAndSetMainContaiter(observer, '[class*="feedItems"],#page-single-post');
+                findAndSetMainContaiter(observer, '[class*="feedItems"],#page-single-post,#page_wall_posts');
             },
 
             getTopicInfo(mutTarget){
